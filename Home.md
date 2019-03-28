@@ -64,3 +64,7 @@ class CarsFragment: Fragment(), ViewStateFragment {
     }
 }
 ```
+
+## Indexes:
+* [Publish to ViewStateStore](https://github.com/4face-studi0/ViewStateStore/wiki/Publish-to-ViewStateStore)
+* [Observe a ViewStateStore](https://github.com/4face-studi0/ViewStateStore/wiki/Observe-a-ViewStateStore)
