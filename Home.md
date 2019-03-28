@@ -1,0 +1,66 @@
+###### This library is created on an idea of *Fabio Collini* ( https://proandroiddev.com/unidirectional-data-flow-using-coroutines-f5a792bf34e5 ).
+
+# ViewStateStore
+
+[![Download](https://api.bintray.com/packages/4face/ViewStateStore/studio.forface.viewstatestore/images/download.svg)](https://bintray.com/4face/ViewStateStore/studio.forface.viewstatestore/_latestVersion)  ![MinSDK](https://img.shields.io/badge/MinSDK-14-f44336.svg)  [![star this repo](http://githubbadges.com/star.svg?user=4face-studi0&repo=ViewStateStore&style=flat&color=fff&background=4caf50)](https://github.com/4face-studi0/ViewStateStore)  [![fork this repo](http://githubbadges.com/fork.svg?user=4face-studi0&repo=ViewStateStore&style=flat&color=fff&background=4caf50)](https://github.com/4face-studi0/ViewStateStore/fork)
+
+
+
+**ViewStateStore** wraps a *LiveData* for deliver **ViewState**s to the *UI*.
+
+Supported **ViewState** types are;
+
+* *Success* holds the real data
+* *Error* holds and error ( which could be a custom class ) with its *Throwable* and an optiona *customMessageRes*.
+* *Loading*
+* *None* ( default initial value )
+
+
+
+## Installation
+
+#### ViewStateStore
+
+`implementation( "studio.forface.viewstatestore:viewstatestore:last_version" )`
+
+#### Paging extension
+
+`implementation( "studio.forface.viewstatestore:viewstatestore-paging:last_version" )`
+
+## Minimal usage
+```kotlin
+class CarsViewModel( val getCars: GetCars ): ViewModel() {
+    val cars = ViewStateStore<List<Car>>()
+    
+    init {
+        cars.setLoading()
+        viewModelScope.launch {
+            runCatching { withContext( IO ) { getCars() } }
+                .onSuccess( cars::setData )
+                .onFailure( cars::setError )
+        }
+    }
+}
+
+class CarsFragment: Fragment(), ViewStateFragment {
+    override fun onActivityCreated( savedInstanceState: Bundle? ) {
+        carsViewModel.cars.observe {
+            doOnLoading { isLoading -> progressBar.isVisible = isLoading }
+            doOnError( ::showError )
+            doOnData( ::updateCars )
+        }
+    }
+}
+```
+It's also possible to `lock` the `ViewStateStore` for make it be mutable only from a `ViewStateStoreScope`
+```kotlin
+class CarsViewModel( val getCars: GetCars ): ViewModel(), ViewStateStoreScope {
+    val cars = ViewStateStore<List<Car>>().lock // Locking the ViewStateStore
+}
+
+class CarsFragment: Fragment(), ViewStateFragment {
+    override fun onActivityCreated( savedInstanceState: Bundle? ) {
+        carsViewModel.cars.postLoading() // Does NOT compile, LockedViewStateStore.postLoading not resolved
+    }
+}
+```
