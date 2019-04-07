@@ -70,7 +70,7 @@ Example:
             Snackbar.LENGTH_SHORT
         ).apply { 
             if ( error.hasResolution() )
-                setAction( "Retry" ) { error.getResolution() } }
+                setAction( "Retry" ) { error.resolve() } }
             show()
         }
     }
