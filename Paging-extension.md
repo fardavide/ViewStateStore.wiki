@@ -6,12 +6,15 @@ Here's an example:
 
 ```kotlin
 // ViewModel
-val car = PagedViewStateStore( pageSize = 40 )
-val carDataFactory: DataSource.Factory<Int, Car> = myRepository.getCars()
-car.setDataFactory( carDataFactory )
+val carsDataFactory: DataSource.Factory<Int, Car> = myRepository.getCars()
+val cars = ViewStateStore.from( 
+    carsDataFactory, 
+    /* optional */ pageSize = 30, 
+    /* optional */ dropOnSame = true 
+)
 
 // Fragment
-myViewModel.car.observeData( adapter::submitList )
+myViewModel.cars.observeData( adapter::submitList )
 ```
 
 `PagedViewStateStore` also supports `lock` same as `ViewStateStore`
