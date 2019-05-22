@@ -65,6 +65,20 @@ class CarsFragment: Fragment(), ViewStateFragment {
 }
 ```
 
+### From external source
+
+A `ViewStateStore` can also be created from a `LiveData` or a `DataSource.Factory` ( see _paging_ artifact for last one ).
+
+```kotlin
+val carsLiveData: LiveData<Car> = roomDatabase.getCars()
+val cars = ViewStateStore.from( carsLiveData )
+```
+
+```kotlin
+val carsDataSource: DataSource.Factory<Int, Car> = roomDatabase.getCars()
+val cars = ViewStateStore.from( carsDataSource )
+```
+
 ## Indexes:
 * [Publish to ViewStateStore](https://github.com/4face-studi0/ViewStateStore/wiki/Publish-to-ViewStateStore)
 * [Observe a ViewStateStore](https://github.com/4face-studi0/ViewStateStore/wiki/Observe-a-ViewStateStore)
