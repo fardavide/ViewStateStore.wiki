@@ -20,9 +20,11 @@ val user = ViewStateStore( dropOnSame = true )
 ## Publish to ViewStateStore
 Use `set` functions for publish on the same thread, use `post` functions for publish on the **main thread**.
 
+* `set( ViewState.Success( carUiModel ) )`
 * `setState( ViewState.Success( carUiModel ) )`
 * `setState( ViewState.Loading, dropOnSame = false )`
 
+* `post( carUiModel )`
 * `postState( ViewState.Error.fromThrowable( someThrowable ) )`
 * `postState( ViewState.Success( carUiModel ), dropOnSame = true )`
   
