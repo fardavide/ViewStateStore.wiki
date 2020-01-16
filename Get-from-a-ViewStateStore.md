@@ -1,6 +1,7 @@
-A `ViewStateStore` can be observed in 2 ways:
-1) Within a `Lifecycle` with `observe`
-2) Without a `Lifecycle` with `observeForever` ( you may wanna use this only in a test scenario )
+A `ViewStateStore` can be observed in many ways:
+1) Within a `LifecycleOwner` with `observe`
+2) Within a `CoroutineScope` with `in` or `await`
+3) A nullable value returned instantly with `state`
 
 `observe` and `observeForever` accept a lambda `ViewStateObserver.() -> Unit`.
 There are also `observeData` and `observeDataForever` that accept a `(V) -> Unit`, where `V` is the generic for `ViewStateStore`.
@@ -29,8 +30,8 @@ viewStateStore.observe {
 }
 ```
 
-## Within a `Lifecycle`
-For observe within a `Lifecycle` you have 2 options:
+## Within a `LifecycleOwner`
+For observe within a `LifecycleOwner` you have 2 options:
 1) Pass directly a `LifecycleOwner` with `observe` functions
   
    `observe( this /* Activity or Fragment */ ) { ... }`
@@ -46,3 +47,5 @@ For observe within a `Lifecycle` you have 2 options:
        }
    }
    ```
+## Within a `CoroutineScope`
+// TODO
