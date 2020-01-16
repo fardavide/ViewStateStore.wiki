@@ -8,35 +8,35 @@ val user = ViewStateStore<User>()
 ```
 With initial state
 ```kotlin
-val user = ViewStateStore( EmptyUser )
-val user = ViewStateStore( ViewState.Loading )
+val user = ViewStateStore(EmptyUser)
+val user = ViewStateStore(ViewState.Loading)
 ```
 Overriding `dropOnSame`
 ```kotlin
-val user = ViewStateStore( ViewState.Loading, dropOnSame = true )
-val user = ViewStateStore( dropOnSame = true )
+val user = ViewStateStore(ViewState.Loading, dropOnSame = true)
+val user = ViewStateStore(dropOnSame = true)
 ```
 
 ## Publish to ViewStateStore
 Use `set` functions for publish on the same thread, use `post` functions for publish on the **main thread**.
 
-* `set( ViewState.Success( carUiModel ) )`
-* `setState( ViewState.Success( carUiModel ) )`
-* `setState( ViewState.Loading, dropOnSame = false )`
+* `set(ViewState.Success(carUiModel ) )`
+* `setState(ViewState.Success(carUiModel))`
+* `setState(ViewState.Loading, dropOnSame = false)`
 
-* `post( carUiModel )`
-* `postState( ViewState.Error.fromThrowable( someThrowable ) )`
-* `postState( ViewState.Success( carUiModel ), dropOnSame = true )`
+* `post(carUiModel)`
+* `postState(ViewState.Error.fromThrowable(someThrowable))`
+* `postState(ViewState.Success(carUiModel), dropOnSame = true)`
   
 
 Also some *extension functions* are available, for avoid do declare a `ViewState` explicitly.
 
 Some examples:
 
-* `setData( carUiModel )`
-* `postError( someThrowable )`
-* `postError( someThrowable, dropOnSame = true )`
-* `setLoading( dropOnSame = false )`
+* `setData(carUiModel)`
+* `postError(someThrowable)`
+* `postError(someThrowable, dropOnSame = true)`
+* `setLoading(dropOnSame = false)`
 * `postLoading()`
 
 ## Locking a ViewStateStore
