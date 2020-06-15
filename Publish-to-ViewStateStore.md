@@ -42,7 +42,7 @@ Some examples:
 ## Locking a ViewStateStore
 A `ViewStateStore` can be locked for being mutable only within a `ViewStateStoreScope`. This is useful for forbid our View ( whether Activity, Fragment or whatever ) to publish to ViewStateStore, but only to observe it.
 For lock a `ViewStateStore` simply call `ViewStateStore.lock`.
-You have to options for handle that:
+You have two options for handle that:
 1) Let your **ViewModel** implement `ViewStateStoreScope`
 ```kotlin
 class CarsViewModel: ViewModel(), ViewStateStoreScope {
@@ -59,7 +59,7 @@ class CarsViewModel: ViewModel(), ViewStateStoreScope {
 ```Kotlin
 class CarsViewModel: ViewModel() {
     /** Private instance of ( mutable ) [ViewStateStore] */
-    private val _cars = ViewStateStore<List<Cars>>().lock
+    private val _cars = ViewStateStore<List<Cars>>()
 
     /** Exposes a [LockedViewStateStore] from [_cars] */
     val cars get() = _cars.lock
